@@ -1,6 +1,6 @@
 # adapter-avr-hv
 
-This adapter programs AVR parts that need a high voltage (12 V) on one pin. This is necessary when a fuse disables the normal programming interface. Examples are the RSTDISBL fuse and the RSTPINCFG fuse. The adapter has slot 8 (R1 = 39 kΩ).
+This adapter programs AVR parts that need a high voltage (12 V) on one pin. This is necessary when a fuse disables the normal programming interface. Examples are the RSTDISBL fuse and the RSTPINCFG fuse. The adapter has the adapter ID 13 (R1 = 39 kΩ).
 
 The probe supplies all levels on J1 pin 19: 0 V, `VTREF` and VPP. See [Pin 19 states](../../docs/hardware.md#pin-19-states). The circuit details are in [adapters/README.md](../README.md).
 
@@ -81,7 +81,7 @@ All adapters have this header (see [Rules for all adapters](../README.md#rules-f
 
 | Ref | Value | Function |
 |-----|-------|----------|
-| R1 | 39 kΩ | Adapter ID, slot 8 |
+| R1 | 39 kΩ | Adapter ID 13 |
 | D1 | BAT54A | With JP1 closed, connects `RESET_VPP` to `UPDI_HV` (J4 pin 1). It blocks while pin 19 is at 0 V. |
 | Q2 | FDV301N | Pass switch between `UPDI_HV` and `UPDI`. It blocks 12 V from J1 pin 12. |
 | R4 | 10 kΩ | Holds SDO (J2 pin 7) low at HVSP entry |
