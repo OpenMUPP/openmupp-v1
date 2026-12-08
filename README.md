@@ -117,9 +117,9 @@ The adapter ID table has 15 slots. The firmware decodes the slot with the neares
 
 The x values of two neighbors are 0.045 or more apart. Thus the margin from the nominal x to an edge is 0.0225 or more. The firmware does a compile-time check of this spacing. The firmware treats a free slot as "unknown adapter". The firmware enables VPP only for IDs 8 and 9.
 
-**ID rule.** Earlier firmware decodes 9 even windows: slot n is 0.1 n ± 0.05. A new value gets the ID of an old slot when two conditions are true. The earlier firmware decodes the value into that slot with a margin. The old slot has no built adapter. This rule gives IDs 2, 3, 6 and 7. The other new values get IDs 10 to 15. Thus the earlier firmware and the current firmware show the same ID for IDs 1 to 9. The planned variants B and C changed from 2.4 kΩ to 2.7 kΩ and from 4.3 kΩ to 4.7 kΩ. ID 7 changed from 24 kΩ to 27 kΩ. No built adapter uses the old values.
+**ID rule.** Earlier firmware decodes 9 even windows: slot n is 0.1 n ± 0.05. A new value gets the ID of an old slot when two conditions are true. The earlier firmware decodes the value into that slot with a margin. The old slot has no built adapter. This rule gives IDs 2, 3 and 7. ID 6 keeps 15 kΩ. The other new values get IDs 10 to 15. Thus the earlier firmware and the current firmware show the same ID for IDs 1 to 9. The planned variants B and C changed from 2.4 kΩ to 2.7 kΩ and from 4.3 kΩ to 4.7 kΩ. ID 7 changed from 24 kΩ to 27 kΩ. No built adapter uses the old values.
 
-**ID 15 and VPP.** The earlier firmware enables VPP on slots 8 and 9 (x from 0.75 to 0.95), up to 12.5 V or 13.5 V. It reads ID 15 (x = 0.848) as slot 8 or 9. Thus use ID 15 only for a high-voltage adapter that accepts 13.5 V on J4 pin 19. No other new value is in this range. An adapter with an ID of 10 or more needs firmware with the 15-slot table. With earlier firmware, it shows the name of a neighbor slot.
+**ID 15 and VPP.** The earlier firmware enables VPP on slots 8 and 9 (x from 0.75 to 0.95), up to 12.5 V or 13.5 V. It reads ID 15 (x = 0.848) as slot 8 or 9. Thus use ID 15 only for a high-voltage adapter that accepts 13.5 V on J4 pin 19. No other new value is in this range. An adapter with an ID of 10 or more needs firmware with the 15-slot table. With earlier firmware, it shows the name of a neighbor slot, and it also allows the protocols of that slot.
 
 **Error budget.** The worst-case error must stay well below the half spacing of 0.0225.
 
@@ -128,9 +128,9 @@ The x values of two neighbors are 0.045 or more apart. Thus the margin from the 
 | R30 and R<sub>ID</sub>, 1 % each | ±0.005 | x · (1 − x) · 2 %. The maximum is at x = 0.5. |
 | Temperature, 100 ppm/K each, ±40 K | ±0.002 | Use parts with a TCR of 100 ppm/K or better. |
 | ADC offset and INL | ±0.0016 | CH32V307 data sheet V3.9, table 4-44: offset ±4 LSB, INL ±2.5 LSB. These are typical values. The data sheet gives no maximum. |
-| PB1 leakage, 1 µA maximum | ±0.0045 | The source impedance is up to 15 kΩ (R44 10 kΩ plus R30 ∥ R<sub>ID</sub>). |
+| PB1 leakage, 1 µA maximum | ±0.0045 at x = 0.5, ±0.006 at ID 9 | The source impedance is R44 (10 kΩ) plus R30 ∥ R<sub>ID</sub>: 10 kΩ · (1 + x). This is 15 kΩ at x = 0.5 and 19 kΩ at ID 9. |
 | D5 (BAT54) reverse leakage | not known | The data sheet gives the maximum at 25 V reverse. At 0 V to 3.3 V reverse, the leakage is much lower, but it increases with temperature. |
-| Sum | about ±0.013 | |
+| Sum | about ±0.013 | The worst case over x is near x = 0.5. At high x, the leakage row increases, but the resistor row decreases more. |
 
 The margin is then about 0.01 in x.
 
