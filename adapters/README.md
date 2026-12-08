@@ -2,7 +2,7 @@
 
 Each folder is a KiCad 10 project with the schematic and the board layout of one target adapter.
 
-| Folder                                     | Adapter          | Slot | R<sub>ID</sub> | Target connectors                                              |
+| Folder                                     | Adapter          | ID   | R<sub>ID</sub> | Target connectors                                              |
 |--------------------------------------------|------------------|------|----------------|----------------------------------------------------------------|
 | [adapter-avr-jtag-isp](adapter-avr-jtag-isp/) | AVR variant A | 1 | 1.1 kΩ | Atmel-ICE 10 (1.27 mm), AVR JTAG 10 (2.54 mm), 2 × 3 ISP |
 | [adapter-arm](adapter-arm/)                | Arm              | 4    | 6.8 kΩ         | ARM JTAG 20, Cortex Debug 10, STDC14                           |
@@ -10,7 +10,7 @@ Each folder is a KiCad 10 project with the schematic and the board layout of one
 | [adapter-avr-hv](adapter-avr-hv/)          | AVR high voltage | 8    | 39 kΩ          | DIP-8 and DIP-14 sockets (HVSP), 2 × 3 TPI and UPDI            |
 | [adapter-pic-hv](adapter-pic-hv/)          | PIC high voltage | 9    | 91 kΩ          | PICkit ICSP 1 × 6                                              |
 
-The slot table and the J4 pinout are in the [main README](../README.md#adapter-boards-and-adapter-id).
+The adapter ID table and the J4 pinout are in the [main README](../README.md#adapter-boards-and-adapter-id).
 
 ## Rules for all adapters
 

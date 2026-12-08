@@ -148,7 +148,7 @@ The MCU (U2) is a CH32V307RCT6 in LQFP64. It has a QingKe V4F RISC-V core at 144
 
 - **Debug UART.** J2 (4 pins: 1 GND, 2 RX, 3 TX, 4 3.3 V) connects to UART5 on PD2 (RX) and PC12 (TX). It is a log port for the probe firmware. **It is not a target connector.**
 - **USB supply sense.** R45 and R46 (100 kΩ each) and C8 (100 nF) divide `+5V` (after F1) by 2 to PC0 (`V5_SENSE`, ADC channel 10). The firmware reads it to see a weak USB supply or a hot F1, before it turns on the 5 V target supply or the boost.
-- **Board ID.** R49 (10 kΩ) to 3.3 V and R3 (1 kΩ) to GND make a divider on PC2 (`BOARD_ID`, ADC channel 12). The firmware reads the ratio x = R3 / (R3 + R49) to identify the board revision. This revision has x = 0.091 (slot 1). Later revisions use other R3 values from the adapter ID table in the README, with the same accept windows.
+- **Board ID.** R49 (10 kΩ) to 3.3 V and R3 (1 kΩ) to GND make a divider on PC2 (`BOARD_ID`, ADC channel 12). The firmware reads the ratio x = R3 / (R3 + R49) to identify the board revision. This revision has x = 0.091 (slot 1). The firmware decodes the board ID with 9 even windows: slot n is x = 0.1 n ± 0.05. Later revisions use an E24 value for R3 near the center of a window, for example 2.4 kΩ (x = 0.194, slot 2). The board ID does not use the 15-slot table of the adapter ID (see the [README](../README.md#adapter-boards-and-adapter-id)).
 
 - **LEDs.** The LED resistors give each colour a similar brightness, about 20 mcd. The currents are about 1.4 mA (red), 0.55 mA (blue) and 0.2 mA (green). The blue and green LEDs have a forward voltage near 3 V, so their current changes much with the LED forward voltage. Expect about ±30 % brightness spread between boards. If necessary, adjust R8 (blue) or R9 (green).
 

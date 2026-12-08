@@ -85,29 +85,56 @@ An adapter board has connectors, wires and one ID resistor. The resistor goes fr
 
 The AVR 10-pin connector uses the Atmel-ICE pinout. Three passive variants route the data pin to SWDIO:
 
-| Variant | Protocols | Slot |
-|---------|-----------|------|
+| Variant | Protocols | ID |
+|---------|-----------|----|
 | A | JTAG, ISP, debugWIRE | 1 |
 | B | PDI | 2 |
 | C | TPI, aWire | 3 |
 
-UPDI does not use SWDIO. It uses J4 pin 12 (nRESET), because the 2.2 kΩ pull-up on SWDIO is too strong for the UPDI pin of the target. See [adapters/README.md](adapters/README.md#updi-on-j4-pin-12). A UPDI adapter variant for the Atmel-ICE 10-pin connector has no slot yet.
+UPDI does not use SWDIO. It uses J4 pin 12 (nRESET), because the 2.2 kΩ pull-up on SWDIO is too strong for the UPDI pin of the target. See [adapters/README.md](adapters/README.md#updi-on-j4-pin-12). A UPDI adapter variant for the Atmel-ICE 10-pin connector has no ID yet.
 
-| Slot | R<sub>ID</sub> (E24, 1 %) | x | Accept window | Use |
-|------|------------------|-------|---------------|-----|
-| — | 0 Ω (short) | 0.000 | below 0.05 | Fault: pin 16 shorted to GND |
-| 1 | 1.1 kΩ | 0.099 | 0.05 to 0.15 | Variant A |
-| 2 | 2.4 kΩ | 0.194 | 0.15 to 0.25 | Variant B |
-| 3 | 4.3 kΩ | 0.301 | 0.25 to 0.35 | Variant C |
-| 4 | 6.8 kΩ | 0.405 | 0.35 to 0.45 | Arm adapter |
-| 5 | 10 kΩ | 0.500 | 0.45 to 0.55 | Pin-header adapter |
-| 6 | 15 kΩ | 0.600 | 0.55 to 0.65 | Free |
-| 7 | 24 kΩ | 0.706 | 0.65 to 0.75 | Free |
-| 8 | 39 kΩ | 0.796 | 0.75 to 0.85 | AVR high-voltage adapter |
-| 9 | 91 kΩ | 0.901 | 0.85 to 0.95 | PIC high-voltage adapter |
-| — | open | 1.000 | above 0.95 | No adapter |
+The adapter ID table has 15 slots. The firmware decodes the slot with the nearest nominal x. The edge between two slots is the midpoint of their nominal x values. A value on the edge goes to the higher slot. The table is in the order of x, not in the order of the ID.
 
-The worst-case error is about 0.007 in x, and the windows are ±0.05 wide. The firmware treats a free slot as "unknown adapter". The firmware enables VPP only for slots 8 and 9.
+| ID | R<sub>ID</sub> (E24, 1 %) | x | Accept window | Use |
+|----|------------------|-------|---------------|-----|
+| — | 0 Ω (short) | 0.000 | below 0.050 | Fault: pin 16 shorted to GND |
+| 1 | 1.1 kΩ | 0.099 | 0.050 to 0.126 | Variant A |
+| 10 | 1.8 kΩ | 0.153 | 0.126 to 0.183 | Free |
+| 2 | 2.7 kΩ | 0.213 | 0.183 to 0.239 | Variant B |
+| 11 | 3.6 kΩ | 0.265 | 0.239 to 0.292 | Free |
+| 3 | 4.7 kΩ | 0.320 | 0.292 to 0.362 | Variant C |
+| 4 | 6.8 kΩ | 0.405 | 0.362 to 0.428 | Arm adapter |
+| 12 | 8.2 kΩ | 0.451 | 0.428 to 0.475 | Free |
+| 5 | 10 kΩ | 0.500 | 0.475 to 0.523 | Pin-header adapter |
+| 13 | 12 kΩ | 0.545 | 0.523 to 0.573 | Free |
+| 6 | 15 kΩ | 0.600 | 0.573 to 0.633 | Free |
+| 14 | 20 kΩ | 0.667 | 0.633 to 0.698 | Free |
+| 7 | 27 kΩ | 0.730 | 0.698 to 0.763 | Free |
+| 8 | 39 kΩ | 0.796 | 0.763 to 0.822 | AVR high-voltage adapter |
+| 15 | 56 kΩ | 0.848 | 0.822 to 0.875 | Reserved for a high-voltage adapter (see below) |
+| 9 | 91 kΩ | 0.901 | 0.875 to 0.950 | PIC high-voltage adapter |
+| — | open | 1.000 | above 0.950 | No adapter |
+
+The x values of two neighbors are 0.045 or more apart. Thus the margin from the nominal x to an edge is 0.0225 or more. The firmware does a compile-time check of this spacing. The firmware treats a free slot as "unknown adapter". The firmware enables VPP only for IDs 8 and 9.
+
+**ID rule.** Earlier firmware decodes 9 even windows: slot n is 0.1 n ± 0.05. A new value gets the ID of an old slot when two conditions are true. The earlier firmware decodes the value into that slot with a margin. The old slot has no built adapter. This rule gives IDs 2, 3, 6 and 7. The other new values get IDs 10 to 15. Thus the earlier firmware and the current firmware show the same ID for IDs 1 to 9. The planned variants B and C changed from 2.4 kΩ to 2.7 kΩ and from 4.3 kΩ to 4.7 kΩ. ID 7 changed from 24 kΩ to 27 kΩ. No built adapter uses the old values.
+
+**ID 15 and VPP.** The earlier firmware enables VPP on slots 8 and 9 (x from 0.75 to 0.95), up to 12.5 V or 13.5 V. It reads ID 15 (x = 0.848) as slot 8 or 9. Thus use ID 15 only for a high-voltage adapter that accepts 13.5 V on J4 pin 19. No other new value is in this range. An adapter with an ID of 10 or more needs firmware with the 15-slot table. With earlier firmware, it shows the name of a neighbor slot.
+
+**Error budget.** The worst-case error must stay well below the half spacing of 0.0225.
+
+| Source | Error in x | Note |
+|---|---|---|
+| R30 and R<sub>ID</sub>, 1 % each | ±0.005 | x · (1 − x) · 2 %. The maximum is at x = 0.5. |
+| Temperature, 100 ppm/K each, ±40 K | ±0.002 | Use parts with a TCR of 100 ppm/K or better. |
+| ADC offset and INL | ±0.0016 | CH32V307 data sheet V3.9, table 4-44: offset ±4 LSB, INL ±2.5 LSB. These are typical values. The data sheet gives no maximum. |
+| PB1 leakage, 1 µA maximum | ±0.0045 | The source impedance is up to 15 kΩ (R44 10 kΩ plus R30 ∥ R<sub>ID</sub>). |
+| D5 (BAT54) reverse leakage | not known | The data sheet gives the maximum at 25 V reverse. At 0 V to 3.3 V reverse, the leakage is much lower, but it increases with temperature. |
+| Sum | about ±0.013 | |
+
+The margin is then about 0.01 in x.
+
+**Board ID.** The board ID (R3, see [docs/hardware.md](docs/hardware.md)) uses the same divider circuit on PC2, but the firmware decodes it with the 9 even windows (0.1 n ± 0.05). Board revision 2 uses 2.4 kΩ (x = 0.194). This value is too near an edge of the 15-slot table.
 
 The adapter schematics are in [adapters/](adapters/README.md). Each adapter has a female 2 × 10 header that plugs directly onto J4. No ribbon cable is necessary.
 
