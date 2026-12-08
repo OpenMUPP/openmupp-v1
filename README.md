@@ -117,7 +117,7 @@ The adapter ID table has 15 slots. The firmware decodes the slot with the neares
 
 The x values of two neighbors are 0.045 or more apart. Thus the margin from the nominal x to an edge is 0.0225 or more. The firmware does a compile-time check of this spacing. The firmware treats a free slot as "unknown adapter". The firmware enables VPP only for IDs 13 and 15.
 
-**Earlier table.** An earlier table had 9 slots with even windows (slot n is 0.1 n ± 0.05). The 15-slot table gives new IDs to all adapters. Variants B and C also changed their resistors, from 2.4 kΩ to 2.7 kΩ and from 4.3 kΩ to 4.7 kΩ. No firmware release and no built adapter use the earlier table.
+**Earlier table.** An earlier table had 9 slots with even windows (slot n is 0.1 n ± 0.05). The 15-slot table gives new IDs to all adapters except variant A (ID 1). Variants B and C also changed their resistors, from 2.4 kΩ to 2.7 kΩ and from 4.3 kΩ to 4.7 kΩ. No firmware release and no built adapter use the earlier table.
 
 **Error budget.** The worst-case error must stay well below the half spacing of 0.0225.
 
