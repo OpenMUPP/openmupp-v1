@@ -4,6 +4,7 @@ OpenMUPP v1 is a multi-protocol programming and debug probe.
 The design is open hardware.
 The board name is `OpenMUPP v1`.
 The KiCad 10 project is in this repository.
+More information about the project is on the [OpenMUPP project page on Hackaday.io](https://hackaday.io/project/207231-openmupp-open-source-multi-protocol-debugger).
 
 ## What the board does
 
