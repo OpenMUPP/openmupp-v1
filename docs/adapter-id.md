@@ -1,5 +1,7 @@
 # Adapter ID
 
+J4 is the target connector of the probe. See [Target connector J4](../README.md#target-connector-j4) for the pinout and [hardware.md](hardware.md) for the circuit. The adapter boards are in [adapters/](../adapters/README.md).
+
 An adapter board has connectors, wires and one ID resistor. The resistor goes from J4 pin 16 to GND. R30 (10 kΩ) pulls pin 16 up to 3.3 V. The firmware reads the ratio x = R<sub>ID</sub> / (R<sub>ID</sub> + 10 kΩ) on PB1. The ADC reference and R30 share the 3.3 V rail, so supply drift cancels. R44 (10 kΩ) in series and D5 (BAT54 Schottky diode) to 3.3 V protect PB1 (net `ADAPTER_ID_MCU`). They work when a 5 V target supply is on pin 16 by mistake. C13 (100 nF) from `ADAPTER_ID_MCU` to GND filters the ADC input. The firmware must use a long ADC sample time and keep the internal pull resistors off.
 
 The AVR 10-pin connector uses the Atmel-ICE pinout. Three passive variants route the data pin to SWDIO:

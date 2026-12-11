@@ -10,7 +10,7 @@ Each folder is a KiCad 10 project with the schematic and the board layout of one
 | [adapter-avr-hv](adapter-avr-hv/)          | AVR high voltage | 13   | 39 kΩ          | DIP-8 and DIP-14 sockets (HVSP), 2 × 3 TPI and UPDI            |
 | [adapter-pic-hv](adapter-pic-hv/)          | PIC high voltage | 15   | 91 kΩ          | PICkit ICSP 1 × 6                                              |
 
-The adapter ID table and the J4 pinout are in the [adapter ID document](../docs/adapter-id.md) and the [main README](../README.md#target-connector-j4).
+The adapter ID table is in [docs/adapter-id.md](../docs/adapter-id.md). The J4 pinout is in the [main README](../README.md#target-connector-j4).
 
 ## Rules for all adapters
 
