@@ -71,7 +71,11 @@ The two target switches cannot be on at the same time, so F1 never carries both 
 
 ## High voltage (VPP)
 
-The MT3608 boost makes the VPP voltage. The boost passes its input through when it is off. Thus a P-FET switch (Q2) gates VPP. When Q3 turns on, R36 and R37 (100 kΩ each) set the gate-source voltage of Q2 to half of the boost output. At the 14.1 V nominal maximum, this is about −7.1 V (−7.3 V at the 14.7 V worst case). This is in the ±12 V limit of the AO3401A. While Q3 is off, its drain is at the boost output, 14.7 V maximum. The FDV301N limit is 25 V.
+The MT3608 boost makes the VPP voltage. The boost passes its input through when it is off. Thus a P-FET switch (Q2) gates VPP. Q3 (MMBT3904, NPN) with emitter resistor R65 (470 Ω) forms a switched current sink for the gate of Q2.
+
+R66 and R38 (5.1 kΩ each) divide `VPP_ON` (3.3 V) to about 1.65 V at the base of Q3. That divider keeps the PC15 current below 0.7 mA even in a fault state.
+
+When Q3 turns on, it sinks about 2 mA through R36 (2.2 kΩ). That current sets the gate-source voltage of Q2 to about −4.5 V (−3.7 V to −5.3 V over tolerances). This is inside the ±12 V limit of the AO3401A. The 2 mA drive moves Q2 across its Miller plateau in about 1 µs to 2 µs. While Q3 is off, its collector is at the boost output, 14.7 V maximum, under the 40 V limit of the MMBT3904.
 
 **Output capacitors.** C29 and C35 (10 µF, 25 V, X5R, 0805 each) are in parallel on `VPP_BOOST`. The DC bias decreases each one to about 2.4 µF at 14 V, so the total is about 5 µF. The MT3608 datasheet recommends 22 µF. The VPP load is small, so the ripple stays low. Do a check of the boost stability on the first board.
 
@@ -125,7 +129,7 @@ A PIC MCLR pin and an AVR RESET pin need three levels: 0 V (reset), the target v
 
 The overlap is a permitted state. The current limit is designed for a short on pin 19 for an unlimited time. Thus the board has no interlock between `VPP_ON` and `VPP_PD`. The firmware uses the overlap to make clean edges:
 
-1. Program entry: set `VPP_PD` high, then `VPP_ON` high. Wait until Q2 is on (estimate: 200 µs, measure on the first board). Then set `VPP_PD` low. Pin 19 goes from 0 V to VPP directly, with no step at `VTREF`.
+1. Program entry: set `VPP_PD` high, then `VPP_ON` high. Wait until Q2 is on (estimate: 5 µs, measure on the first board). Then set `VPP_PD` low. Pin 19 goes from 0 V to VPP directly, with no step at `VTREF`.
 2. Program exit: set `VPP_PD` high, then `VPP_ON` low. Q6 pulls pin 19 to 0 V in less than 1 µs.
 
 While `VPP_ON` is high and `VPP_PD` is high, `VPP_SENSE2` reads near 0 V. Thus the firmware can see an overlap that is too long.
